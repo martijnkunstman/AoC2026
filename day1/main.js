@@ -6,11 +6,9 @@ fetch("input.txt")//load input.txt
     .then(data => {
         //convert string into array
         array = data.split("\n");
-        //convert text to numbers
-        for (a = 0; a < array.length; a++) {
-            array[a] = parseInt(array[a])
-        }
-        //check if result is what i want
+        array.map((item, index) => {
+            array[index] = parseInt(item);
+        });
         console.log(array);
         //convert to object!!!
         object = {};
