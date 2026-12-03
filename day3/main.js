@@ -32,17 +32,17 @@ fetch("input.txt")
         //loop through all cells and check for every cell right and under from it.
         //then use two distances to check if a square exists with a new function
         countSquares = 0;
+        countSquares = 0;
         for (let y = 0; y < multiArray.length; y++) {
             for (let x = 0; x < multiArray[y].length; x++) {
                 if (multiArray[y][x] === "#") {
-                    //check all right and under...
-                   for (let yy = y; yy < multiArray.length; yy++) {
-                        for (let xx = x+1; xx < multiArray[yy].length; xx++) {
+                    for (let yy = y; yy < multiArray.length; yy++) {
+                        let startX = (yy === y) ? x + 1 : x;
+                        for (let xx = startX; xx < multiArray[yy].length; xx++) {
                             if (multiArray[yy][xx] === "#") {
                                 let distanceX = xx - x;
                                 let distanceY = yy - y;
                                 if (checkSquareRotated(x, y, distanceX, distanceY)) {
-                                    console.log("x:" + x + "-y:" + y + "-dx:" + distanceX + "-dy:" + distanceY);
                                     countSquares++;
                                 }
                             }
@@ -51,7 +51,7 @@ fetch("input.txt")
                 }
             }
         }
-        console.log("antwoord2: " + countSquares);//2819 -> to high, 844 -> to low
+        console.log("antwoord2: " + countSquares);//1602 to high
     }
 );
 
@@ -64,11 +64,16 @@ function checkSquare(x, y, distance) {
 }
 
 function checkSquareRotated(x, y, distanceX, distanceY) {
-    if (y + distanceX >= multiArray.length || x - distanceY < 0) {
+    let x3 = x - distanceY;
+    let y3 = y + distanceX;
+    let x4 = x + distanceX - distanceY;
+    let y4 = y + distanceY + distanceX;
+
+    // both bottom corners are inside the grid
+    if (y3 >= multiArray.length || y4 >= multiArray.length || x3 < 0 || x4 < 0) {
         return false;
-    }   
-    return multiArray[y + distanceX][x] == "#" &&
-        multiArray[y + distanceX][x - distanceY] == "#" &&
-        multiArray[y + distanceY][x] == "#" &&
-        multiArray[y + distanceY][x + distanceX] == "#";
+    }
+
+    return multiArray[y3][x3] == "#" &&
+           multiArray[y4][x4] == "#";
 }
