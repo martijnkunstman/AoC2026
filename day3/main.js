@@ -36,9 +36,10 @@ fetch("input.txt")
         for (let y = 0; y < multiArray.length; y++) {
             for (let x = 0; x < multiArray[y].length; x++) {
                 if (multiArray[y][x] === "#") {
+                    //now check again
                     for (let yy = y; yy < multiArray.length; yy++) {
-                        let startX = (yy === y) ? x + 1 : x;
-                        for (let xx = startX; xx < multiArray[yy].length; xx++) {
+                        //---
+                        for (let xx = x + 1; xx < multiArray[yy].length; xx++) {
                             if (multiArray[yy][xx] === "#") {
                                 let distanceX = xx - x;
                                 let distanceY = yy - y;
@@ -47,6 +48,7 @@ fetch("input.txt")
                                 }
                             }
                         }
+                        //---
                     }
                 }
             }
@@ -68,12 +70,8 @@ function checkSquareRotated(x, y, distanceX, distanceY) {
     let y3 = y + distanceX;
     let x4 = x + distanceX - distanceY;
     let y4 = y + distanceY + distanceX;
-
-    // both bottom corners are inside the grid
     if (y3 >= multiArray.length || y4 >= multiArray.length || x3 < 0 || x4 < 0) {
         return false;
     }
-
-    return multiArray[y3][x3] == "#" &&
-           multiArray[y4][x4] == "#";
+    return multiArray[y3][x3] == "#" && multiArray[y4][x4] == "#";
 }
