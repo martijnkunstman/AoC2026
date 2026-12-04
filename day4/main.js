@@ -8,18 +8,11 @@ fetch("input.txt")
         for (let i = 0; i < array.length; i++) {
             checkThis(array[i]);
         }
+        console.log(counter);//8600 to high
     }
     );
 
 function checkThis(input) {
-    let extra = 0;
-    let show = 0;
-    if (input == "???r???b")
-    {
-        extra = 1;
-        show = 1;
-    }
-
 
     // let letters = input.split("?");
     // let uniq = [...new Set(letters)].filter(item => item !== "").sort((a, b) => a.length - b.length);
@@ -29,97 +22,163 @@ function checkThis(input) {
     let valuesInString = input.split("").filter(item => item !== "?");
     valuesInString = [...new Set(valuesInString)];
 
-    if (extra == 1) {
-            console.log(valuesInString);
-        }
-
     if (valuesInString.length == 0) {
-        if (extra == 1) {
-            console.log(input + ": empty");
-        }
         counter++;
+        console.log(input + ": empty : counter: " + counter);
         return;
     }
 
-    for (let i1 = 0; i1 < valuesInString.length; i1++) {
-        let pattern1 = valuesInString[i1];
-        let pattern2;
-        let pattern3;
-        let pattern4;
-        let pattern5;
-        let pattern6;
-        let pattern7;
-        let pattern8;
-        if (checkIfPatternFits(input, pattern1, show)) {
-            if (extra == 1) {
-                console.log(input + ": " + pattern1);
-            }
-            counter = counter + 1;
+    //console.log(valuesInString);
+
+    let pattern = "";
+    let pattern2 = "";
+    let pattern3 = "";
+    let pattern4 = "";
+    let pattern5 = "";
+    let pattern6 = "";
+    let pattern7 = "";
+    let pattern8 = "";
+
+
+    for (let i = 0; i < valuesInString.length; i++) {
+        pattern = valuesInString[i];
+        if (checkIfPatternFits(input, pattern, 0)) {
+            //console.log(input + " - " + pattern);
             return;
         }
+    }
+
+    for (let i = 0; i < valuesInString.length; i++) {
+        pattern = valuesInString[i];
         for (let i2 = 0; i2 < valuesInString.length; i2++) {
-            pattern2 = pattern1 + valuesInString[i2];
-            if (checkIfPatternFits(input, pattern2, show)) {
-                if (extra == 1) {
-                    console.log(input + ": " + pattern2);
-                }
-                counter = counter + 2;
+            pattern2 = pattern + valuesInString[i2];
+            if (checkIfPatternFits(input, pattern2, 0)) {
+                //console.log(input + " - " + pattern2);
                 return;
             }
+        }
+    }
+
+    for (let i = 0; i < valuesInString.length; i++) {
+        pattern = valuesInString[i];
+        for (let i2 = 0; i2 < valuesInString.length; i2++) {
+            pattern2 = pattern + valuesInString[i2];
             for (let i3 = 0; i3 < valuesInString.length; i3++) {
                 pattern3 = pattern2 + valuesInString[i3];
-                if (checkIfPatternFits(input, pattern3, show)) {
-                    if (extra == 1) {
-                        console.log(input + ": " + pattern3);
-                    }
-                    counter = counter + 3;
+                if (checkIfPatternFits(input, pattern3, 0)) {
+                    //console.log(input + " - " + pattern3);
                     return;
                 }
+            }
+        }
+    }
+
+    for (let i = 0; i < valuesInString.length; i++) {
+        pattern = valuesInString[i];
+        for (let i2 = 0; i2 < valuesInString.length; i2++) {
+            pattern2 = pattern + valuesInString[i2];
+            for (let i3 = 0; i3 < valuesInString.length; i3++) {
+                pattern3 = pattern2 + valuesInString[i3];
                 for (let i4 = 0; i4 < valuesInString.length; i4++) {
                     pattern4 = pattern3 + valuesInString[i4];
-                    if (checkIfPatternFits(input, pattern4, show)) {
-                        if (extra == 1) {
-                            console.log(input + ": " + pattern4);
-                        }
-                        counter = counter + 4;
+                    if (checkIfPatternFits(input, pattern4, 0)) {
+                        //console.log(input + " - " + pattern4);
                         return;
                     }
+                }
+            }
+        }
+    }
 
+    for (let i = 0; i < valuesInString.length; i++) {
+        pattern = valuesInString[i];
+        for (let i2 = 0; i2 < valuesInString.length; i2++) {
+            pattern2 = pattern + valuesInString[i2];
+            for (let i3 = 0; i3 < valuesInString.length; i3++) {
+                pattern3 = pattern2 + valuesInString[i3];
+                for (let i4 = 0; i4 < valuesInString.length; i4++) {
+                    pattern4 = pattern3 + valuesInString[i4];
                     for (let i5 = 0; i5 < valuesInString.length; i5++) {
                         pattern5 = pattern4 + valuesInString[i5];
-                        if (checkIfPatternFits(input, pattern5, show)) {
-                            if (extra == 1) {
-                                console.log(input + ": " + pattern5);
-                            }
-                            counter = counter + 5;
+                        if (checkIfPatternFits(input, pattern5, 0)) {
+                            //console.log(input + " - " + pattern5);
                             return;
                         }
+                    }
+                }
+            }
+        }
+    }
+
+    for (let i = 0; i < valuesInString.length; i++) {
+        pattern = valuesInString[i];
+        for (let i2 = 0; i2 < valuesInString.length; i2++) {
+            pattern2 = pattern + valuesInString[i2];
+            for (let i3 = 0; i3 < valuesInString.length; i3++) {
+                pattern3 = pattern2 + valuesInString[i3];
+                for (let i4 = 0; i4 < valuesInString.length; i4++) {
+                    pattern4 = pattern3 + valuesInString[i4];
+                    for (let i5 = 0; i5 < valuesInString.length; i5++) {
+                        pattern5 = pattern4 + valuesInString[i5];
                         for (let i6 = 0; i6 < valuesInString.length; i6++) {
                             pattern6 = pattern5 + valuesInString[i6];
-                            if (checkIfPatternFits(input, pattern6, show)) {
-                                if (extra == 1) {
-                                    console.log(input + ": " + pattern6);
-                                }
-                                counter = counter + 6;
+                            if (checkIfPatternFits(input, pattern6, 0)) {
+                                //console.log(input + " - " + pattern6);
                                 return;
                             }
-                            ////-----
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+    for (let i = 0; i < valuesInString.length; i++) {
+        pattern = valuesInString[i];
+        for (let i2 = 0; i2 < valuesInString.length; i2++) {
+            pattern2 = pattern + valuesInString[i2];
+            for (let i3 = 0; i3 < valuesInString.length; i3++) {
+                pattern3 = pattern2 + valuesInString[i3];
+                for (let i4 = 0; i4 < valuesInString.length; i4++) {
+                    pattern4 = pattern3 + valuesInString[i4];
+                    for (let i5 = 0; i5 < valuesInString.length; i5++) {
+                        pattern5 = pattern4 + valuesInString[i5];
+                        for (let i6 = 0; i6 < valuesInString.length; i6++) {
+                            pattern6 = pattern5 + valuesInString[i6];
                             for (let i7 = 0; i7 < valuesInString.length; i7++) {
                                 pattern7 = pattern6 + valuesInString[i7];
-                                if (checkIfPatternFits(input, pattern7, show)) {
-                                    if (extra == 1) {
-                                        console.log(input + ": " + pattern7);
-                                    }
-                                    counter = counter + 7;
+                                if (checkIfPatternFits(input, pattern7, 0)) {
+                                    //console.log(input + " - " + pattern7);
                                     return;
                                 }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+    for (let i = 0; i < valuesInString.length; i++) {
+        pattern = valuesInString[i];
+        for (let i2 = 0; i2 < valuesInString.length; i2++) {
+            pattern2 = pattern + valuesInString[i2];
+            for (let i3 = 0; i3 < valuesInString.length; i3++) {
+                pattern3 = pattern2 + valuesInString[i3];
+                for (let i4 = 0; i4 < valuesInString.length; i4++) {
+                    pattern4 = pattern3 + valuesInString[i4];
+                    for (let i5 = 0; i5 < valuesInString.length; i5++) {
+                        pattern5 = pattern4 + valuesInString[i5];
+                        for (let i6 = 0; i6 < valuesInString.length; i6++) {
+                            pattern6 = pattern5 + valuesInString[i6];
+                            for (let i7 = 0; i7 < valuesInString.length; i7++) {
+                                pattern7 = pattern6 + valuesInString[i7];
                                 for (let i8 = 0; i8 < valuesInString.length; i8++) {
                                     pattern8 = pattern7 + valuesInString[i8];
-                                    if (checkIfPatternFits(input, pattern8, show)) {
-                                        if (extra == 1) {
-                                            console.log(input + ": " + pattern8);
-                                        }
-                                        counter = counter + 8;
+                                    if (checkIfPatternFits(input, pattern8, 0)) {
+                                        //console.log(input + " - " + pattern8);
                                         return;
                                     }
                                 }
@@ -128,15 +187,29 @@ function checkThis(input) {
                     }
                 }
             }
-
         }
     }
+
+
+
+
+
+
+
+
+
+    todo++;
+    console.log(todo + " - " + input)
+
+
+
+
 }
 
 function checkIfPatternFits(input, pattern, show) {
-    if (show == 1) {
-        console.log("checking: " + input + " with pattern: " + pattern);
-    }
+
+    //console.log("checking: " + input + " with pattern: " + pattern);
+
     inputArray = input.split("");
     patternArray = pattern.split("");
     for (let i = 0; i < inputArray.length; i++) {
@@ -144,6 +217,8 @@ function checkIfPatternFits(input, pattern, show) {
             return false;
         }
     }
+    counter = counter + pattern.length;
+    console.log(input + " - " + pattern + " - counter:" + counter);
     return true;
 }
 
