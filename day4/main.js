@@ -9,6 +9,10 @@ fetch("input.txt")
             checkThis(array[i]);
         }
         console.log(counter);//8600 to high
+
+        //-----part two...use the long barcode
+        let barcode = array.join("");
+        console.log(barcode);
     }
     );
 
