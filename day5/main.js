@@ -5,7 +5,7 @@ let displayNumber = "0";
 fetch("input.txt")
     .then(response => response.text())
     .then(data => {
-        data = "[9] [*9] [/2] [1->9] [oct] [bksp]";
+        //data = "[9] [*9] [/2] [1->9] [oct] [bksp]";
         data = "[/3] [*5] [*8] [bksp] [9] [1->9] [2] [oct] [0->3]";
         buttons = data.split(" ");
         console.log(buttons);
@@ -20,17 +20,22 @@ fetch("input.txt")
 
         let buttonsPushed = [];
 
+        //15100418
+        //29812172 -> to low
+        //
+
         for (i = 0; i < 1000; i++) {
             //push all the buttons in the number i
             let sequence = i.toString().split("");
             let pushThese = "";
             for (j = 0; j < sequence.length; j++) {
                 //if (sequence[j] == 1 || sequence[j] == 2 || sequence[j] == 3 || sequence[j] == 4 || sequence[j] == 5 || sequence[j] == 6) {
-                if (sequence[j] == 1 || sequence[j] == 2 || sequence[j] == 3 || sequence[j] == 4 || sequence[j] == 5 || sequence[j] == 6 || sequence[j] == 7|| sequence[j] == 8|| sequence[j] == 9) {
+                if (sequence[j] == 1 || sequence[j] == 2 || sequence[j] == 3 || sequence[j] == 4 || sequence[j] == 5 || sequence[j] == 6 || sequence[j] == 7 || sequence[j] == 8 || sequence[j] == 9) {
                     pushThese = pushThese + "" + sequence[j];
                 }
             }
             buttonsPushed.push(pushThese);
+            buttonsPushed = [...new Set(buttonsPushed)];
         }
         buttonsPushed = [...new Set(buttonsPushed)];
 
@@ -50,7 +55,7 @@ fetch("input.txt")
             return a - b;
         });
         console.log(numbersMade);
-        console.log(numbersMade.reduce((a, b) => a + b, 0));
+        console.log(numbersMade.reduce((a, b) => a + b, 0));//opgeteld alle nummers 17676
     }
     );
 
@@ -72,7 +77,14 @@ function pushButton(button) {
 
 function okt(value) {
     value = parseInt(value);
-    return parseInt(value.toString(8));
+    let temp = value;
+    let result = parseInt(value.toString(8));
+    if (result < 10000) {
+        return result;
+    }
+    else {
+        return temp;
+    }
 }
 function bksp(value) {
     let string = value.toString();
@@ -91,7 +103,13 @@ function numberButton(value, number) {
         return number;
     }
     else {
-        return parseInt(value.toString() + "" + number.toString());
+        let temp = parseInt(value.toString() + "" + number.toString());
+        if (temp < 10000) {
+            return temp;
+        }
+        else {
+            return value;
+        }
     }
 }
 
@@ -104,7 +122,12 @@ function divideButton(value, number) {
 function multiplyButton(value, number) {
     value = parseInt(value);
     number = parseInt(number);
-    return value * number;
+    if (value * number < 10000) {
+        return value * number;
+    }
+    else {
+        return value;
+    }
 }
 
 function replaceButton(value, number1, number2) {
