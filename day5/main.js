@@ -56,6 +56,8 @@ fetch("input.txt")
         });
         console.log(numbersMade);
         console.log(numbersMade.reduce((a, b) => a + b, 0));//opgeteld alle nummers 17676
+
+        //----------- part two BFS
     }
     );
 
