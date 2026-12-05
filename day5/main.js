@@ -1,290 +1,132 @@
-let counter = 0;
-let todo = 0;
-let values = ["r", "o", "y", "g", "b", "v"];
+let buttons = [];
+let numbersMade = [];
+let currentDisplay = "";
+let displayNumber = "0";
 fetch("input.txt")
     .then(response => response.text())
     .then(data => {
-        array = data.split("\r\n");
-        for (let i = 0; i < array.length; i++) {
-            checkThis(array[i]);
+        data = "[9] [*9] [/2] [1->9] [oct] [bksp]";
+        data = "[/3] [*5] [*8] [bksp] [9] [1->9] [2] [oct] [0->3]";
+        buttons = data.split(" ");
+        console.log(buttons);
+
+        //i got 9 buttons, i can press 3 times
+        //check every combination and store numbers
+        //brute force approach, i see in need to make this smarter and look for cycles that combinations of buttons produce
+
+        runtests();
+
+        numbersMade.push(0);
+
+        let buttonsPushed = [];
+
+        for (i = 0; i < 1000; i++) {
+            //push all the buttons in the number i
+            let sequence = i.toString().split("");
+            let pushThese = "";
+            for (j = 0; j < sequence.length; j++) {
+                //if (sequence[j] == 1 || sequence[j] == 2 || sequence[j] == 3 || sequence[j] == 4 || sequence[j] == 5 || sequence[j] == 6) {
+                if (sequence[j] == 1 || sequence[j] == 2 || sequence[j] == 3 || sequence[j] == 4 || sequence[j] == 5 || sequence[j] == 6 || sequence[j] == 7|| sequence[j] == 8|| sequence[j] == 9) {
+                    pushThese = pushThese + "" + sequence[j];
+                }
+            }
+            buttonsPushed.push(pushThese);
         }
-        console.log(counter);//8600 to high
+        buttonsPushed = [...new Set(buttonsPushed)];
 
-        //-----part two...use the long barcode
-        let barcode = array.join("");
-        console.log(barcode.length);
-        let found = false;
-        //console.log(barcode);
-        //barcode = "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r";
-        for (i = 1; i < 10000; i++) {
-            let checkarrays = stringToChanks(barcode, i);
-            for (j = 0; j < checkarrays.length; j++) {
-                checkarrays[j] = checkarrays[j].split("");
+        for (i = 0; i < buttonsPushed.length; i++) {
+            let pushTheseButtons = buttonsPushed[i].split("");
+            currentDisplay = 0;
+            displayNumber = 0
+            //console.log(pushTheseButtons);
+            for (j = 0; j < pushTheseButtons.length; j++) {
+                pushButton(buttons[pushTheseButtons[j] - 1])
             }
-            console.log(i);
-            if (found) {
-                console.log("found!")
-                checkarrays = stringToChanks(barcode, i - 1);
-                for (j = 0; j < checkarrays.length; j++) {
-                    checkarrays[j] = checkarrays[j].split("");
-                    checkarrays[j] = checkarrays[j].join("  ");
-                }
-                console.log(checkarrays);
-                
-                break;
-                //1688 -> to high
-            }
+            numbersMade.push(displayNumber);
 
-            //console.log(checkarrays);
-
-            found = true;
-            //now check every item in de array against each other
-            for (j = 0; j < i; j++) {
-                let temp = "";
-                let breakOut = false;
-
-                for (k = 0; k < checkarrays.length; k++) {
-                    if (checkarrays[k][j] != "?" && temp == "") {
-                        temp = checkarrays[k][j];
-                    }
-                    if (temp != "") {
-                        if (temp != checkarrays[k][j] && checkarrays[k][j] != "?" && checkarrays[k][j] != undefined) {
-                            //console.log(temp + "-" + checkarrays[k][j]);
-                            breakOut = true;
-                            found = false;
-                            break;
-                        }
-                    }
-                }
-
-                if (breakOut) {
-                    break;
-                }
-            }
         }
+        numbersMade = [...new Set(numbersMade)];
+        numbersMade.sort(function (a, b) {
+            return a - b;
+        });
+        console.log(numbersMade);
+        console.log(numbersMade.reduce((a, b) => a + b, 0));
     }
     );
 
-function stringToChanks(string, chunkSize) {
-    const chunks = [];
-    while (string.length > 0) {
-        chunks.push(string.substring(0, chunkSize));
-        string = string.substring(chunkSize, string.length);
-    }
-    return chunks
-}
+function pushButton(button) {
 
-function checkThis(input) {
-
-    // let letters = input.split("?");
-    // let uniq = [...new Set(letters)].filter(item => item !== "").sort((a, b) => a.length - b.length);
-    // //now i have an array of items that could go in the pattern sorted from short to long
-
-    //check what letters are in the string to define what i can use to make a pattern...
-    let valuesInString = input.split("").filter(item => item !== "?");
-    valuesInString = [...new Set(valuesInString)];
-
-    if (valuesInString.length == 0) {
-        counter++;
-        console.log(input + ": empty : counter: " + counter);
-        return;
-    }
-
-    //console.log(valuesInString);
-
-    let pattern = "";
-    let pattern2 = "";
-    let pattern3 = "";
-    let pattern4 = "";
-    let pattern5 = "";
-    let pattern6 = "";
-    let pattern7 = "";
-    let pattern8 = "";
-
-
-    for (let i = 0; i < valuesInString.length; i++) {
-        pattern = valuesInString[i];
-        if (checkIfPatternFits(input, pattern, 0)) {
-            //console.log(input + " - " + pattern);
-            return;
-        }
-    }
-
-    for (let i = 0; i < valuesInString.length; i++) {
-        pattern = valuesInString[i];
-        for (let i2 = 0; i2 < valuesInString.length; i2++) {
-            pattern2 = pattern + valuesInString[i2];
-            if (checkIfPatternFits(input, pattern2, 0)) {
-                //console.log(input + " - " + pattern2);
-                return;
-            }
-        }
-    }
-
-    for (let i = 0; i < valuesInString.length; i++) {
-        pattern = valuesInString[i];
-        for (let i2 = 0; i2 < valuesInString.length; i2++) {
-            pattern2 = pattern + valuesInString[i2];
-            for (let i3 = 0; i3 < valuesInString.length; i3++) {
-                pattern3 = pattern2 + valuesInString[i3];
-                if (checkIfPatternFits(input, pattern3, 0)) {
-                    //console.log(input + " - " + pattern3);
-                    return;
-                }
-            }
-        }
-    }
-
-    for (let i = 0; i < valuesInString.length; i++) {
-        pattern = valuesInString[i];
-        for (let i2 = 0; i2 < valuesInString.length; i2++) {
-            pattern2 = pattern + valuesInString[i2];
-            for (let i3 = 0; i3 < valuesInString.length; i3++) {
-                pattern3 = pattern2 + valuesInString[i3];
-                for (let i4 = 0; i4 < valuesInString.length; i4++) {
-                    pattern4 = pattern3 + valuesInString[i4];
-                    if (checkIfPatternFits(input, pattern4, 0)) {
-                        //console.log(input + " - " + pattern4);
-                        return;
-                    }
-                }
-            }
-        }
-    }
-
-    for (let i = 0; i < valuesInString.length; i++) {
-        pattern = valuesInString[i];
-        for (let i2 = 0; i2 < valuesInString.length; i2++) {
-            pattern2 = pattern + valuesInString[i2];
-            for (let i3 = 0; i3 < valuesInString.length; i3++) {
-                pattern3 = pattern2 + valuesInString[i3];
-                for (let i4 = 0; i4 < valuesInString.length; i4++) {
-                    pattern4 = pattern3 + valuesInString[i4];
-                    for (let i5 = 0; i5 < valuesInString.length; i5++) {
-                        pattern5 = pattern4 + valuesInString[i5];
-                        if (checkIfPatternFits(input, pattern5, 0)) {
-                            //console.log(input + " - " + pattern5);
-                            return;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    for (let i = 0; i < valuesInString.length; i++) {
-        pattern = valuesInString[i];
-        for (let i2 = 0; i2 < valuesInString.length; i2++) {
-            pattern2 = pattern + valuesInString[i2];
-            for (let i3 = 0; i3 < valuesInString.length; i3++) {
-                pattern3 = pattern2 + valuesInString[i3];
-                for (let i4 = 0; i4 < valuesInString.length; i4++) {
-                    pattern4 = pattern3 + valuesInString[i4];
-                    for (let i5 = 0; i5 < valuesInString.length; i5++) {
-                        pattern5 = pattern4 + valuesInString[i5];
-                        for (let i6 = 0; i6 < valuesInString.length; i6++) {
-                            pattern6 = pattern5 + valuesInString[i6];
-                            if (checkIfPatternFits(input, pattern6, 0)) {
-                                //console.log(input + " - " + pattern6);
-                                return;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-
-    for (let i = 0; i < valuesInString.length; i++) {
-        pattern = valuesInString[i];
-        for (let i2 = 0; i2 < valuesInString.length; i2++) {
-            pattern2 = pattern + valuesInString[i2];
-            for (let i3 = 0; i3 < valuesInString.length; i3++) {
-                pattern3 = pattern2 + valuesInString[i3];
-                for (let i4 = 0; i4 < valuesInString.length; i4++) {
-                    pattern4 = pattern3 + valuesInString[i4];
-                    for (let i5 = 0; i5 < valuesInString.length; i5++) {
-                        pattern5 = pattern4 + valuesInString[i5];
-                        for (let i6 = 0; i6 < valuesInString.length; i6++) {
-                            pattern6 = pattern5 + valuesInString[i6];
-                            for (let i7 = 0; i7 < valuesInString.length; i7++) {
-                                pattern7 = pattern6 + valuesInString[i7];
-                                if (checkIfPatternFits(input, pattern7, 0)) {
-                                    //console.log(input + " - " + pattern7);
-                                    return;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-
-    for (let i = 0; i < valuesInString.length; i++) {
-        pattern = valuesInString[i];
-        for (let i2 = 0; i2 < valuesInString.length; i2++) {
-            pattern2 = pattern + valuesInString[i2];
-            for (let i3 = 0; i3 < valuesInString.length; i3++) {
-                pattern3 = pattern2 + valuesInString[i3];
-                for (let i4 = 0; i4 < valuesInString.length; i4++) {
-                    pattern4 = pattern3 + valuesInString[i4];
-                    for (let i5 = 0; i5 < valuesInString.length; i5++) {
-                        pattern5 = pattern4 + valuesInString[i5];
-                        for (let i6 = 0; i6 < valuesInString.length; i6++) {
-                            pattern6 = pattern5 + valuesInString[i6];
-                            for (let i7 = 0; i7 < valuesInString.length; i7++) {
-                                pattern7 = pattern6 + valuesInString[i7];
-                                for (let i8 = 0; i8 < valuesInString.length; i8++) {
-                                    pattern8 = pattern7 + valuesInString[i8];
-                                    if (checkIfPatternFits(input, pattern8, 0)) {
-                                        //console.log(input + " - " + pattern8);
-                                        return;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-
-
-
-
-
-
-
-
-    todo++;
-    console.log(todo + " - " + input)
-
-
-
+    if (button == "[9]") { displayNumber = numberButton(displayNumber, 9) }
+    if (button == "[*9]") { displayNumber = multiplyButton(displayNumber, 9) }
+    if (button == "[/2]") { displayNumber = divideButton(displayNumber, 2) }
+    if (button == "[1->9]") { displayNumber = replaceButton(displayNumber, 1, 9) }
+    if (button == "[oct]") { displayNumber = okt(displayNumber) }
+    if (button == "[bksp]") { displayNumber = bksp(displayNumber) }
+    if (button == "[/3]") { displayNumber = divideButton(displayNumber, 3) }
+    if (button == "[*5]") { displayNumber = multiplyButton(displayNumber, 5) }
+    if (button == "[*8]") { displayNumber = multiplyButton(displayNumber, 8) }
+    if (button == "[2]") { displayNumber = numberButton(displayNumber, 2) }
+    if (button == "[0->3]") { displayNumber = replaceButton(displayNumber, 0, 3) }
 
 }
 
-function checkIfPatternFits(input, pattern, show) {
-
-    //console.log("checking: " + input + " with pattern: " + pattern);
-
-    inputArray = input.split("");
-    patternArray = pattern.split("");
-    for (let i = 0; i < inputArray.length; i++) {
-        if (inputArray[i] != patternArray[i % patternArray.length] && inputArray[i] != "?") {
-            return false;
-        }
+function okt(value) {
+    value = parseInt(value);
+    return parseInt(value.toString(8));
+}
+function bksp(value) {
+    let string = value.toString();
+    string = string.substring(0, string.length - 1);
+    if (string == "") {
+        string = "0";
     }
-    counter = counter + pattern.length;
-    console.log(input + " - " + pattern + " - counter:" + counter);
-    return true;
+    return parseInt(string);
 }
 
-// the trick is to find the pattern starting from the first charachter
-// and then find the next char after that
-// reduce options till you got the right solution
 
+function numberButton(value, number) {
+    value = parseInt(value);
+    number = parseInt(number);
+    if (value == 0) {
+        return number;
+    }
+    else {
+        return parseInt(value.toString() + "" + number.toString());
+    }
+}
+
+function divideButton(value, number) {
+    value = parseInt(value);
+    number = parseInt(number);
+    return Math.floor(value / number);
+}
+
+function multiplyButton(value, number) {
+    value = parseInt(value);
+    number = parseInt(number);
+    return value * number;
+}
+
+function replaceButton(value, number1, number2) {
+    let string = value.toString();
+    return parseInt(string.replaceAll(number1.toString(), number2.toString()));
+}
+
+function runtests() {
+    //test-----
+
+    console.log(okt(123) + " = 173");
+    console.log(okt(173) + " = 255");
+    console.log(okt("123") + " = 173");
+    console.log(okt("173") + " = 255");
+    console.log(bksp(123) + " = 12");
+    console.log(bksp(17) + " = 1");
+    console.log(bksp(2) + " = 0");
+    console.log(bksp(0) + " = 0");
+    console.log(bksp("123") + " = 12");
+    console.log(bksp("17") + " = 1");
+    console.log(bksp("2") + " = 0");
+    console.log(bksp("0") + " = 0");
+
+    console.log(divideButton(9, 2) + " = 4");
+}
