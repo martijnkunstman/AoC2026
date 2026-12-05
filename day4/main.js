@@ -12,9 +12,67 @@ fetch("input.txt")
 
         //-----part two...use the long barcode
         let barcode = array.join("");
-        console.log(barcode);
+        console.log(barcode.length);
+        let found = false;
+        //console.log(barcode);
+        //barcode = "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r";
+        for (i = 1; i < 10000; i++) {
+            let checkarrays = stringToChanks(barcode, i);
+            for (j = 0; j < checkarrays.length; j++) {
+                checkarrays[j] = checkarrays[j].split("");
+            }
+            console.log(i);
+            if (found) {
+                console.log("found!")
+                checkarrays = stringToChanks(barcode, i - 1);
+                for (j = 0; j < checkarrays.length; j++) {
+                    checkarrays[j] = checkarrays[j].split("");
+                    checkarrays[j] = checkarrays[j].join("  ");
+                }
+                console.log(checkarrays);
+                
+                break;
+                //1688 -> to high
+            }
+
+            //console.log(checkarrays);
+
+            found = true;
+            //now check every item in de array against each other
+            for (j = 0; j < i; j++) {
+                let temp = "";
+                let breakOut = false;
+
+                for (k = 0; k < checkarrays.length; k++) {
+                    if (checkarrays[k][j] != "?" && temp == "") {
+                        temp = checkarrays[k][j];
+                    }
+                    if (temp != "") {
+                        if (temp != checkarrays[k][j] && checkarrays[k][j] != "?" && checkarrays[k][j] != undefined) {
+                            //console.log(temp + "-" + checkarrays[k][j]);
+                            breakOut = true;
+                            found = false;
+                            break;
+                        }
+                    }
+                }
+
+                if (breakOut) {
+                    break;
+                }
+            }
+        }
     }
     );
+
+function stringToChanks(string, chunkSize) {
+    const chunks = [];
+    while (string.length > 0) {
+        chunks.push(string.substring(0, chunkSize));
+        string = string.substring(chunkSize, string.length);
+    }
+    return chunks
+}
 
 function checkThis(input) {
 
